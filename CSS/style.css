@@ -1,0 +1,381 @@
+ /* Réinitialisation basique */
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Le body prend toute la fenêtre et on supprime le scroll natif */
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* On gère nous-mêmes le défilement via JS */
+    font-family: sans-serif;
+  }
+  
+
+  /* Petit texte d'infos */
+  .info {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    z-index: 10;
+  }
+
+  /* --- MENU BURGER --- */
+
+  /* Bouton burger en haut à droite */
+  .burger-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 11; /* au-dessus des pages */
+  }
+  /* Barrettes du burger */
+  .burger-bar {
+    height: 4px;
+    width: 100%;
+    background-color: #000000;
+    border-radius: 2px;
+  }
+
+  /* Le menu latéral, initialement caché (on le fait glisser à droite) */
+  .menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    transform: translateX(100%);
+    /*En-dehorsdel’écranàdroite*/transition: transform 0.3s ease;
+    padding-top: 60px;
+    /*pourlaisserdel’espaceenhaut*/z-index: 10;
+    -webkit-transform: translateX(100%);
+    -moz-transform: translateX(100%);
+    -ms-transform: translateX(100%);
+    -o-transform: translateX(100%);
+}
+  /* Quand la classe .open est active, le menu est visible (slide-in) */
+  .menu.open {
+    transform: translateX(0);
+  }
+
+  /* Style de la liste de liens dans le menu */
+  .menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu ul li {
+    margin: 20px;
+    text-align: center;
+  }
+
+  .menu ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+  }
+
+  .menu ul li:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+    border-radius: 15px;
+  }
+
+
+
+
+
+
+
+
+  /* Positionnement de l'avion et de la fumée dans le menu */
+.plane-container {
+  position: absolute;
+  top: 0;
+ left: 50%;
+  transform: translateX(-50%);
+  overflow: visible;
+  width: 80px;
+  /*largeurapproximative*/height: 80px;
+  /*hauteurapproximative*/pointer-events: none;
+  /*pouréviterdegênerleclicsurlemenu*/z-index: 2;
+
+  -webkit-transform: translateX(-50%);
+  -moz-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+  -o-transform: translateX(-50%);
+}
+
+/* L'avion lui-même */
+.plane {
+  width: 80px;  /* ajustez selon votre image */
+  height: auto;
+  opacity: 0;   /* on part invisible */
+  transform: translateY(-40px); /* avion légèrement au-dessus du conteneur */
+}
+
+
+/* Quand le menu est ouvert, on lance les animations */
+.menu.open .plane {
+  animation: planeDrop 2s ease forwards;
+  -webkit-animation: planeDrop 3s ease forwards;
+}
+
+
+/* Keyframe de descente de l’avion */
+@keyframes planeDrop {
+  0% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(1000px);
+    /*l’avionfinitplusbasdansleconteneur*/opacity: 1;
+    -webkit-transform: translateY(1000px);
+    -moz-transform: translateY(1000px);
+    -ms-transform: translateY(1000px);
+    -o-transform: translateY(1000px);
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* On part avec les liens invisibles et légèrement décalés vers le haut */
+.menu ul li {
+  opacity: 0;
+  transform: translatex(30px);
+  -webkit-transform: translatex(30px);
+  -moz-transform: translatex(30px);
+  -ms-transform: translatex(30px);
+  -o-transform: translatex(30px);
+}
+
+
+
+/* Quand le menu est ouvert, on anime chaque li vers l'opacité 1 et translateY(0) */
+.menu.open ul li {
+  animation: menuItemAppear 0.6s forwards ease;
+  -webkit-animation: menuItemAppear 0.6s forwards ease;
+}
+
+/* Pour échelonner l’apparition du 1er, 2e, 3e item, etc., on utilise nth-child */
+.menu.open ul li:nth-child(1) {
+  animation-delay: 0.1s; /* correspond + ou - à la fin de l'avion */
+}
+.menu.open ul li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.menu.open ul li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.menu.open ul li:nth-child(4) {
+  animation-delay: 0.4s; /* correspond + ou - à la fin de l'avion */
+}
+.menu.open ul li:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.menu.open ul li:nth-child(6) {
+  animation-delay: 0.55s;
+}
+.menu.open ul li:nth-child(7) {
+  animation-delay: 0.6s; /* correspond + ou - à la fin de l'avion */
+}
+.menu.open ul li:nth-child(8) {
+  animation-delay: 0.65s;
+}
+.menu.open ul li:nth-child(9) {
+  animation-delay: 0.7s;
+}
+.menu.open ul li:nth-child(10) {
+  animation-delay: 0.75s; /* correspond + ou - à la fin de l'avion */
+}
+.menu.open ul li:nth-child(11) {
+  animation-delay: 0.8s;
+}
+.menu.open ul li:nth-child(12) {
+  animation-delay: 0.85s;
+}
+.menu.open ul li:nth-child(13) {
+  animation-delay: 0.9s;
+}
+.menu.open ul li:nth-child(14) {
+  animation-delay: 0.95s;
+}
+/* Keyframe pour l'apparition des liens */
+@keyframes menuItemAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Le conteneur qui recouvre tout l'écran */
+.ripple-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; 
+  height: 100vh;
+  pointer-events: none; /* On ne bloque pas les clics */
+  overflow: hidden;
+  z-index: 9999; /* Pour passer devant le reste */
+}
+
+/* Le cercle de couleur qui va s’agrandir */
+.ripple-circle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #10465B; /* Couleur de l’onde */
+  border-radius: 50%;
+  opacity: 1;
+
+  /* Point de référence au centre du cercle */
+  transform: translate(-50%, -50%) scale(0);
+  /* Au départ, il est invisible (taille nulle) */
+}
+
+/* Quand on déclenche l’animation (classe .animate), on l’agrandit */
+.ripple-circle.animate {
+  animation: rippleExpand 0.6s forwards ease-out;
+}
+
+
+
+
+/* Après l'expand, on reste grand et visible */
+.ripple-circle.animate {
+  animation: rippleExpand 0.6s forwards ease-out;
+  -webkit-animation: rippleExpand 0.6s forwards ease-out;
+}
+
+/* Animation de disparition (on reste grand, mais on baisse l’opacité) */
+.ripple-circle.fade-out {
+  animation: rippleFadeOut 0.4s forwards ease-in;
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(400);
+    opacity: 1;
+    -webkit-transform: translate(-50%, -50%) scale(400);
+    -moz-transform: translate(-50%, -50%) scale(400);
+    -ms-transform: translate(-50%, -50%) scale(400);
+    -o-transform: translate(-50%, -50%) scale(400);
+}
+}
+
+@keyframes rippleFadeOut {
+  0% {
+    transform: translate(-50%, -50%) scale(200);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(200);
+    opacity: 0;
+  }
+}
+
+
+
+/* Au lieu de .fade-out, vous pouvez utiliser .shrink par exemple */
+.ripple-circle.shrink {
+  animation: rippleClose 0.4s forwards ease-in;
+}
+
+@keyframes rippleClose {
+  0% {
+    transform: translate(-50%, -50%) scale(400);
+    /*ongardelamêmeopacitésionveutunefermeturevisible*/opacity: 1;
+    -webkit-transform: translate(-50%, -50%) scale(400);
+    -moz-transform: translate(-50%, -50%) scale(400);
+    -ms-transform: translate(-50%, -50%) scale(400);
+    -o-transform: translate(-50%, -50%) scale(400);
+}
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1; /* ou 0 si vous voulez qu’il devienne invisible en même temps */
+  }
+}
+
+
+@keyframes rippleClose {
+  0% {
+    transform: translate(-50%, -50%) scale(200);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1; /* on disparaît en même temps */
+  }
+}
+
+
+
+
+
+
+
+
+/* Pour que chaque barre se transforme en douceur */
+.burger-bar {
+  transition: transform 0.4s ease, opacity 0.2s ease;
+  transform-origin: center; /* point pivot au centre (peut être ajusté) */
+}
+
+/* Quand le bouton a .open, on transforme les barres */
+.burger-button.open .burger-bar:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.burger-button.open .burger-bar:nth-child(2) {
+  opacity: 0; /* disparaît */
+}
+
+.burger-button.open .burger-bar:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+
+

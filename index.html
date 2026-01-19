@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Scroll mixte avec menu burger</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/pages.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Racing+Sans+One&family=Signika:wght@300..700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Overlay pour la transition -->
+  <div class="ripple-overlay" id="rippleOverlay">
+    <div class="ripple-circle"></div>
+  </div>
+
+  <!-- Bouton burger -->
+  <div class="burger-button" id="burgerButton">
+    <div class="burger-bar"></div>
+    <div class="burger-bar"></div>
+    <div class="burger-bar"></div>
+  </div>
+
+  <!-- Menu latéral masqué par défaut -->
+  <nav class="menu" id="sideMenu">
+    <!-- Bloc contenant l'avion et la fumée -->
+    <div class="plane-container">
+      <img src="images/avion.png" alt="Avion" class="plane" />
+    </div>
+
+    <ul>
+      <li><a href="#" onclick="rippleTransition(event, 0)">La vidéo</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 1)">Vers un ciel plus vert</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 2)">Eviter les court-courriers</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 3)">Paris-Marseille en avion</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 4)">Un problème de coût...</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 5)">Innover et réformer</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 7)">Quel transport utiliser ?</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 8)">Voler moins, voler mieux</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 9)">Prêt à agir ?</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 12)">Ce qu'on peut faire</a></li>
+      <li><a href="#" onclick="rippleTransition(event, 13)">Une vision d'avenir</a></li>
+
+    </ul>
+  </nav>
+
+  <!-- Conteneur principal (toutes les pages) -->
+  <div class="pages" id="pagesContainer">
+    <div class="page page0">
+      <div class="arrow hidden">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <video 
+        src="images/intro.mp4" 
+        autoplay 
+        playsinline
+        controls
+        muted
+      </video>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="page page1">
+      <div>
+        <i class="bi bi-airplane plane_logo"></i>
+        <div class="titre">
+          <h1>VERS UN CIEL PLUS <i class="vert">VERT</i></h1>
+        </div>
+      </div>
+      <div class="paragraphe">
+        <i class="bi bi-quote un"></i>
+        <p> Si l’aviation contribue au changement climatique, elle peut aussi devenir une partie de la solution grâce à
+          l’innovation technologique et une meilleure gestion des trajets </p>
+        <i class="bi bi-quote deux"></i>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page page2">
+      <div class="page2-content">
+        <h2 class="sous-titre1">Pourquoi les court-courriers sont-ils à éviter ?</h2>
+        <div class="text-info">
+          <p>Parmi les défis du secteur aérien, les vols court-courriers cristallisent l’attention. Ces trajets de moins
+            de 1 000 kilomètres, bien qu’ils représentent une faible part du trafic global, ont un impact écologique
+            disproportionné. La raison est simple : le décollage et l’atterrissage consomment énormément de carburant, ce
+            qui augmente les émissions par kilomètre parcouru.
+          </p>
+          <div class="info_salome">
+            <img src="./images/info_sam.svg" alt="infographie salomé">
+            <p class="signature">Infographie réalisée par Salomé Frick</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page page3">
+      <div class="page3-content">
+        <p>Un vol Paris-Marseille génère 50 fois plus d’émissions de CO₂ qu’un trajet équivalent en train</p>
+        <div class="info_matthias">
+          <img src="./images/info_matthias_3.svg"
+            alt="consommation de carburant par transport pour un trajet paris-marseille">
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page page4">
+      <div class="page4-content">
+        <h2>Un problème de coût...</h2>
+        <p>Ces trajets court-courriers sont parfois remplaçables par des alternatives comme le train à grande vitesse ou
+          le covoiturage. Pourtant, les vols courts persistent, souvent pour des raisons de prix et de rapidité perçue.
+        </p>
+      </div>
+      <div class="info_leo">
+        <img src="./images/info_leo.svg" alt="temps d'un trajet strasbourg nice en fonction du prix">
+        <p class="signature_leo">Infographie réalisée par Léo Brimacombe</p>
+      </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page page5">
+      <div class="page5-content">
+        <h2 class="sous-titre2">Innover et réformer pour un avenir équilibré</h2>
+        <h3>Des solutions en vue ?</h3>
+        <p>Les solutions technologiques en cours de développement :</p>
+      </div>
+      <div class="textp5">
+       <p>L’aviation long-courrier est une source majeure d’émissions de CO₂. Face à ce défi, l’innovation est essentielle : avions électriques pour les trajets courts, hydrogène et carburants alternatifs pour les vols longue distance. Des projets comme Airbus ZEROe et Wright Spirit ouvrent la voie à une aviation plus propre. Réduire l’impact écologique passe aussi par l’optimisation des itinéraires et le développement d’infrastructures adaptées. L’avenir du transport aérien se joue aujourd’hui.</p>
+      </div>
+      <div class="info_lukas">
+        <img src="./images/info_lukas.svg" alt="innovations technologiques">
+      </div>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="page page6">
+      <p>Les mesures possibles à adopter dans les poitiques publiques :</p>
+      <div class="page6-liste">
+        <ul>
+          <li>
+            <svg width="46" height="43" viewBox="0 0 46 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M29.5878 22.2297C29.2073 21.3008 28.5025 20.4965 27.5704 19.9277C26.6383 19.3589 25.5248 19.0535 24.3832 19.0537V17.8628H21.6236V19.0537C20.1599 19.0537 18.7561 19.5555 17.721 20.4488C16.686 21.3422 16.1045 22.5538 16.1045 23.8171C16.1045 25.0805 16.686 26.2921 17.721 27.1854C18.7561 28.0787 20.1599 28.5806 21.6236 28.5806V33.3441C20.4232 33.3441 19.4008 32.6831 19.02 31.7566C18.9635 31.605 18.8723 31.4648 18.7519 31.3441C18.6315 31.2235 18.4843 31.1249 18.319 31.0542C18.1537 30.9835 17.9736 30.9422 17.7895 30.9326C17.6053 30.923 17.4208 30.9454 17.2468 30.9985C17.0729 31.0515 16.913 31.1341 16.7767 31.2414C16.6404 31.3487 16.5304 31.4785 16.4532 31.6232C16.3761 31.7678 16.3333 31.9243 16.3274 32.0835C16.3215 32.2426 16.3527 32.4012 16.4191 32.5497C16.7995 33.4787 17.5043 34.283 18.4364 34.8518C19.3685 35.4206 20.4821 35.7259 21.6236 35.7258V36.9166H24.3832V35.7258C25.847 35.7258 27.2508 35.2239 28.2858 34.3306C29.3209 33.4373 29.9023 32.2257 29.9023 30.9623C29.9023 29.699 29.3209 28.4874 28.2858 27.594C27.2508 26.7007 25.847 26.1989 24.3832 26.1989V21.4354C24.9539 21.4353 25.5106 21.5879 25.9767 21.8722C26.4427 22.1564 26.7952 22.5585 26.9855 23.0228C27.1073 23.3207 27.3613 23.5645 27.6915 23.7007C27.855 23.7682 28.0322 23.8072 28.2132 23.8155C28.3941 23.8238 28.5752 23.8013 28.7461 23.7492C28.917 23.6972 29.0743 23.6166 29.209 23.512C29.3438 23.4075 29.4534 23.281 29.5316 23.1399C29.6097 22.9988 29.6549 22.8458 29.6645 22.6896C29.6742 22.5335 29.6481 22.3772 29.5878 22.2297ZM21.6236 21.4354C20.8918 21.4354 20.1898 21.6863 19.6723 22.133C19.1548 22.5796 18.8641 23.1854 18.8641 23.8171C18.8641 24.4488 19.1548 25.0546 19.6723 25.5013C20.1898 25.9479 20.8918 26.1989 21.6236 26.1989V21.4354ZM24.3832 33.3441C25.1151 33.3441 25.817 33.0931 26.3345 32.6465C26.852 32.1998 27.1428 31.594 27.1428 30.9623C27.1428 30.3306 26.852 29.7248 26.3345 29.2782C25.817 28.8315 25.1151 28.5806 24.3832 28.5806V33.3441Z" fill="#E3C91E"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.03705 3.12126C11.423 1.69103 16.9781 0 23.0574 0C29.0098 0 34.4186 1.62077 37.7866 3.03194L37.977 3.11173C38.9925 3.54521 39.8121 3.95487 40.3889 4.28712L35.292 10.7178C47.0422 21.0855 56.1184 42.8676 23.0574 42.8676C-10.0036 42.8676 -1.17164 21.4808 10.6807 10.7178L5.61691 4.28712C6.00739 4.06681 6.50273 3.81077 7.09328 3.53925C7.38579 3.4035 7.70038 3.26337 8.03705 3.12126ZM32.0163 10.6332L36.0964 5.48513C32.302 5.72092 27.7873 6.49022 23.441 7.57629C20.3365 8.35035 16.887 8.23246 13.6928 7.72396C12.8878 7.59533 12.0884 7.44201 11.2961 7.26428L13.9453 10.6309C19.6231 12.3755 26.3371 12.3755 32.0163 10.6332ZM12.3516 12.6589C18.9953 14.8739 26.9801 14.8739 33.6238 12.6565C36.3963 15.1801 38.716 18.0473 40.5062 21.1629C42.3716 24.4473 43.3872 27.7305 43.2216 30.56C43.0615 33.2907 41.817 35.6236 38.9746 37.3575C36.0122 39.164 31.0298 40.4859 23.056 40.4859C15.074 40.4859 10.0681 39.1866 7.0781 37.4003C4.21505 35.6891 2.95806 33.3871 2.78007 30.6934C2.5938 27.8948 3.58724 24.6283 5.44581 21.3213C7.21884 18.1679 9.69279 15.1323 12.3516 12.6589ZM10.7649 4.66343C11.8687 4.94686 13.0222 5.19337 14.1923 5.38033C17.1588 5.85191 20.1336 5.92099 22.6724 5.28625C25.6309 4.54209 28.64 3.95704 31.6824 3.53449C29.1436 2.87475 26.1743 2.38173 23.056 2.38173C18.3027 2.38173 13.8694 3.52615 10.7649 4.66343Z" fill="#E3C91E"/>
+            </svg>
+          </li>
+          <li>
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 49.5V45C4.5 45 15.75 40.5 27 40.5C38.25 40.5 49.5 45 49.5 45V49.5H4.5ZM25.425 20.475C22.725 11.7 9 13.725 9 13.725C9 13.725 9.45 31.275 22.275 28.575C21.375 22.05 18 20.25 18 20.25C24.3 20.25 24.75 27.9 24.75 27.9V38.25H29.25V28.8C29.25 28.8 29.25 20.025 36 17.775C36 17.775 31.5 24.525 31.5 29.025C47.25 30.6 47.25 8.99997 47.25 8.99997C47.25 8.99997 27.225 6.74997 25.425 20.475Z" fill="#E3C91E"/>
+            </svg>
+          </li>
+          <li>
+            <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M41.667 12.4998C42.8753 12.4998 43.8545 12.9165 44.6253 13.729C45.417 14.5832 45.8337 15.5207 45.8337 16.6665V39.5832C45.8337 40.729 45.417 41.6665 44.6253 42.5207C43.8545 43.3332 42.8753 43.7498 41.667 43.7498H8.33366C7.12533 43.7498 6.14616 43.3332 5.37533 42.5207C4.58366 41.6665 4.16699 40.729 4.16699 39.5832V16.6665C4.16699 15.5207 4.58366 14.5832 5.37533 13.729C6.14616 12.9165 7.12533 12.4998 8.33366 12.4998H16.667V8.33317C16.667 7.12484 17.0837 6.14567 17.8753 5.37484C18.6462 4.58317 19.6253 4.1665 20.8337 4.1665H29.167C30.3753 4.1665 31.3545 4.58317 32.1253 5.37484C32.917 6.14567 33.3337 7.12484 33.3337 8.33317V12.4998H41.667ZM8.33366 16.6665V39.5832H41.667V16.6665H8.33366ZM29.167 12.4998V8.33317H20.8337V12.4998H29.167Z" fill="#E3C91E"/>
+            </svg>
+          </li>
+        </ul>
+        <ul class="liste6-txt">
+          <li>Taxer davantage les vols court-courriers lorsqu’une alternative ferroviaire existe.</li>
+          <li>Subventionner les innovations écologiques dans l’aéronautique.</li>
+          <li>Encourager les entreprises à limiter les déplacements professionnels inutiles en avion.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAGE 7 -->
+    <div class="page page7">
+      <div class="page7-content">
+        <h2 class="sous-titre2">Quel transport utiliser ?</h2>
+      </div>
+      <div class="info_romain">
+        <div class="icon d2" id="bateau"><img src="./images/Plan_de_travail_13.svg" alt="Bateau"></div>
+        <div class="icon g" id="avion"><img src="./images/Plan_de_travail_14.svg" alt="Avion"></div>
+        <div class="icon d" id="bus"><img src="./images/Plan_de_travail_15.svg" alt="Bus"></div>
+        <div class="icon g" id="train"><img src="./images/Plan_de_travail_16.svg" alt="Train"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 8 -->
+
+    <div class="page page8">
+        <h2 class="page8-titre1">Voler moins</h2>
+        <h2 class="page8-titre2">Voler <i>mieux</i></h2>
+      <div>
+        <p>
+          L’aviation est à un tournant. Plutôt que de la diaboliser, nous devons la transformer.
+        </p>
+      </div>
+      <div class="page8-avion">
+        <img src="images/avion_dessin.png" alt="avion">
+      </div>
+    </div>
+
+    <!-- PAGE 9 -->
+
+    <div class="page page9">
+      <div class="page9-content">
+          <h2 class="titre-action">Prêt à agir ?</h2>
+          <p class="sous-titre">Pour limiter votre impact</p>
+          <div class="buttons">
+              <a href="#page10" class="button">Oui !</a>
+              <a href="#page10" class="button">Pas encore</a>
+          </div>
+      </div>
+  </div>
+
+    <!-- PAGE 10 -->
+
+    <div class="page page10">
+      <div class="page10-content">
+        <h2 class="titre-impact">Votre vol,</h2>
+        <h2 class="titre-impact2">leur impact</h2>
+        <p class="intro">
+          <strong>Saviez-vous</strong> que les compagnies aériennes que vous prenez pour vos vacances ou déplacements
+          professionnels sont parmi les plus grands pollueurs d’Europe ? Ryanair, Lufthansa, ou encore British Airways,
+          figurent en tête de liste des émissions de CO₂ en 2023.
+        </p>
+        <p class="message">
+          Chaque vol laisse une empreinte significative sur notre planète. Cette infographie révèle une réalité souvent
+          ignorée : derrière le confort des sièges d’avion, il y a un coût environnemental majeur. Réfléchir à nos choix
+          de transport, c’est déjà agir pour un avenir plus durable.
+        </p>
+      </div>
+      <div class="infographie">
+        <img src="./images/info_lilya.svg" alt="Infographie des émissions des compagnies aériennes">
+      </div>
+    </div>
+
+
+   <!-- PAGE 11 -->
+<div class="page page11">
+  
+</div>
+
+  <div class="page page12">
+    
+    <div class="page12-content">
+      <h2 class="titre-impact">Calculez</h2>
+      <h3>votre empreinte carbone</h3>
+    </div>
+  </div>
+  <div class="page page13">
+    
+  </div>
+  <div class="page page14">
+    
+  </div>
+  <div class="page page15">
+    
+  </div>
+</div>
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
